@@ -1,0 +1,30 @@
+---
+title: "Assessment"
+---
+
+## Graded challenges
+
+These challenges count towards the **Data Analysis Challenges Portfolio**. For details on how
+the participation grade is calculated, see *Data Analysis Challenges Portfolio* on Canvas.
+
+| Challenge | Covers |
+|---|---|
+| [Graded Challenge 1](GradedChallenges/graded_challenge_1.ipynb) | DA1 and DA2 |
+| [Graded Challenge 2](GradedChallenges/graded_challenge_2.ipynb) | DA3 and DA4 |
+
+::: {.callout-important}
+## How to hand in
+1. Complete the notebook on your own computer (get it with [course sync](setup.qmd#sync) or the **Download notebook** button).
+2. In JupyterLab, choose **File → Save and Export Notebook As → HTML**. An `.html` file is created,
+   usually in your Downloads folder.
+3. Upload this `.html` file to **Canvas**.
+:::
+
+## A/B test report
+
+- [Communicating results: A/B test report template](AB_testReport/CommunicatingResults_ABtest.ipynb)
+
+## Resit
+
+- [Resit for the Data Analysis Challenges Portfolio](ResitChallenges/DA_Resit.ipynb).
+  The data files it needs are included when you run course sync.

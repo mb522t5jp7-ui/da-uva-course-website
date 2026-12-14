@@ -37,7 +37,8 @@ This one command:
 1. downloads the **latest notebooks and data** into a folder called `DA-course` in your home folder,
 2. opens **JupyterLab** in your browser with everything ready to run.
 
-The first run takes a minute or two while it installs Python and JupyterLab. After that it starts in seconds.
+The first run takes a few minutes. It installs Python and the course packages, and downloads all course material, including about 200 MB of data.
+After that it starts in seconds and **only downloads files that changed**.
 To stop JupyterLab, go back to the terminal window and press **Ctrl + C**.
 
 ::: {.callout-important}
@@ -53,6 +54,7 @@ you have edited, you keep your version, and the new one appears next to it as
 |---|---|
 | `uv run …/course.py sync` | Only download the latest material |
 | `uv run …/course.py lab` | Only open JupyterLab |
+| `uv run …/course.py sync --only 3_DA3` | Only download one week's folder |
 | `uv run …/course.py --dir D:\Studies\DA` | Use a different folder |
 
 ## Can't install anything?

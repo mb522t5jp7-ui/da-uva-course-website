@@ -1,24 +1,28 @@
 project:
   type: website
   output-dir: _site
-  # Render every page EXCEPT solution notebooks. Release a solution later by
-  # removing its pattern below (or adding the exact file to this list).
+  # Every page and notebook is rendered EXCEPT solutions (any file with
+  # "solved" or "solution" in its name). Solutions are also in .gitignore.
   render:
     - "*.qmd"
-    - "1_DA1/*.qmd"
-    - "1_DA1/*.ipynb"
-    - "1_DA1/inclass/*.ipynb"
-    - "!**/*_SOLVED.ipynb"
-    - "!**/*_Solved.ipynb"
-  # Files copied to the site as-is (downloads + the student sync script).
+    - "**/*.qmd"
+    - "**/*.ipynb"
+    - "!**/*[Ss][Oo][Ll][Vv][Ee][Dd]*.ipynb"
+    - "!**/*[Ss][Oo][Ll][Uu][Tt][Ii][Oo][Nn]*.ipynb"
+    - "!**/.ipynb_checkpoints/**"
+  # Files copied to the site as-is (notebook downloads + the student sync script).
   resources:
     - course.py
-    - "1_DA1/*.ipynb"
-    - "1_DA1/inclass/*_STUDENT.ipynb"
+    - "**/*.ipynb"
     - "1_DA1/*.jpg"
-    - "!**/*_Solved.ipynb"
+    - "!**/*SOLUTION*.ipynb"
+    - "!**/*Solution*.ipynb"
+    - "!**/*solution*.ipynb"
+    - "!**/*SOLVED*.ipynb"
+    - "!**/*Solved*.ipynb"
+    - "!**/*solved*.ipynb"
 
-# ---- Course settings: change these once your GitHub repo exists ----------
+# ---- Course settings ---------------------------------------------------------
 course:
   repo: mb522t5jp7-ui/da-uva-course-website   # GitHub "owner/name" of this repository
   branch: main
@@ -40,35 +44,75 @@ website:
         text: Schedule
       - href: setup.qmd
         text: Setup & sync
-      - href: 1_DA1/index.qmd
-        text: Week 1
+      - text: Weeks
+        menu:
+          - href: 1_DA1/index.qmd
+            text: "Week 1: Python basics"
+          - href: 2_DA2/index.qmd
+            text: "Week 2: Pandas & loading data"
+          - href: 3_DA3/index.qmd
+            text: "Week 3: Data cleaning & privacy"
+          - href: 4_DA4/index.qmd
+            text: "Week 4: Visualisation & LLMs"
+          - href: 5_DA5/index.qmd
+            text: "Week 5: Machine learning & explainability"
+          - href: 6_DA6/index.qmd
+            text: "Week 6: Model evaluation"
+      - href: assessment.qmd
+        text: Assessment
+      - href: resources.qmd
+        text: Resources & FAQs
     right:
       - icon: github
         href: https://github.com/mb522t5jp7-ui/da-uva-course-website
         aria-label: GitHub
   sidebar:
-    - title: "Week 1"
+    - title: "Course"
       style: docked
+      collapse-level: 1
       contents:
-        - 1_DA1/index.qmd
-        - section: "Tutorials"
+        - section: "Week 1: Python basics"
+          href: 1_DA1/index.qmd
           contents:
-            - 1_DA1/01_GettingStarted.ipynb
-            - 1_DA1/02_PythonBasics.ipynb
-            - 1_DA1/03_PythonBasics.ipynb
-            - 1_DA1/04_PythonBasics.ipynb
-        - section: "In-class sessions"
+            - auto: "1_DA1/*.ipynb"
+            - 1_DA1/challenge2-live.qmd
+            - section: "In class"
+              contents:
+                - auto: "1_DA1/inclass/*.ipynb"
+        - section: "Week 2: Pandas & loading data"
+          href: 2_DA2/index.qmd
           contents:
-            - 1_DA1/inclass/01_GettingStarted_DataTypes_STUDENT.ipynb
-            - 1_DA1/inclass/02_Variables_Operations_STUDENT.ipynb
-            - 1_DA1/inclass/03_DataStructures_STUDENT.ipynb
-            - 1_DA1/inclass/04_ControlFlow_STUDENT.ipynb
-            - 1_DA1/05_genAI_practice.ipynb
-        - section: "Challenges"
+            - auto: "2_DA2/*.ipynb"
+            - section: "In class"
+              contents:
+                - auto: "2_DA2/inclass/*.ipynb"
+        - section: "Week 3: Data cleaning & privacy"
+          href: 3_DA3/index.qmd
           contents:
-            - 1_DA1/WeeklyChallenges.ipynb
-            - text: "Try Challenge 2 in your browser"
-              href: 1_DA1/challenge2-live.qmd
+            - auto: "3_DA3/*.ipynb"
+            - section: "In class"
+              contents:
+                - auto: "3_DA3/inclass/*.ipynb"
+        - section: "Week 4: Visualisation & LLMs"
+          href: 4_DA4/index.qmd
+          contents: "4_DA4/*.ipynb"
+        - section: "Week 5: ML & explainability"
+          href: 5_DA5/index.qmd
+          contents: "5_DA5/*.ipynb"
+        - section: "Week 6: Model evaluation"
+          href: 6_DA6/index.qmd
+          contents: "6_DA6/*.ipynb"
+        - section: "Assessment"
+          href: assessment.qmd
+          contents:
+            - auto: "GradedChallenges/*.ipynb"
+            - auto: "AB_testReport/*.ipynb"
+            - auto: "ResitChallenges/*.ipynb"
+        - section: "Resources & FAQs"
+          href: resources.qmd
+          contents:
+            - auto: "FAQs/*.ipynb"
+            - auto: "SocialMediaDataCollection/*.ipynb"
   page-footer:
     left: "Digital Analytics · Python course"
     right: "Built with [Quarto](https://quarto.org)"

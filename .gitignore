@@ -9,5 +9,11 @@ __pycache__/
 
 # keep out of the public repo
 .claude/
-**/*_SOLVED.ipynb
-**/*_Solved.ipynb
+# any notebook with 'solved' or 'solution' in its name (any capitalisation)
+**/*[Ss][Oo][Ll][Vv][Ee][Dd]*.ipynb
+**/*[Ss][Oo][Ll][Uu][Tt][Ii][Oo][Nn]*.ipynb
+
+# Quarto build leftovers (the real site is built into _site/ by GitHub)
+/site_libs/
+**/*_files/
+*.html

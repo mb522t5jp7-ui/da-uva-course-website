@@ -23,13 +23,35 @@ No previous programming experience is needed.
 
 ::: {.week-card}
 ### [Week 1: Getting started & Python basics](1_DA1/index.qmd)
-Jupyter notebooks, Markdown, data types, variables, lists and dictionaries,
-conditions, loops and functions. Using genAI as a coding tutor.
+Jupyter, Markdown, data types, lists and dictionaries, conditions, loops, functions; genAI as a coding tutor.
 :::
 
-::: {.week-card style="opacity:.55"}
-### Week 2: *coming soon*
+::: {.week-card}
+### [Week 2: Pandas & loading data](2_DA2/index.qmd)
+Python modules, pandas, loading CSV/Excel/JSON/pickle files, troubleshooting errors.
 :::
+
+::: {.week-card}
+### [Week 3: Data cleaning & privacy](3_DA3/index.qmd)
+Understanding and cleaning data, merging datasets, privacy, sentiment analysis.
+:::
+
+::: {.week-card}
+### [Week 4: Visualisation & LLMs](4_DA4/index.qmd)
+Preparing data for charts, seaborn and matplotlib, exploring generative LLMs.
+:::
+
+::: {.week-card}
+### [Week 5: Machine learning & explainability](5_DA5/index.qmd)
+Supervised ML, statistical testing, LIME and SHAP.
+:::
+
+::: {.week-card}
+### [Week 6: Model evaluation](6_DA6/index.qmd)
+Evaluating machine-learning models.
+:::
+
+See also: [Assessment](assessment.qmd) (graded challenges, A/B test report, resit) · [Resources & FAQs](resources.qmd)
 
 ## How to use this site
 

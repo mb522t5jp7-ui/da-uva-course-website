@@ -1,0 +1,39 @@
+---
+title: "Resources & FAQs"
+---
+
+## Notebooks
+
+- [Frequently Asked Questions](FAQs/FAQs.ipynb): code for the most common data-preparation questions.
+- [Useful functions for data preparation](FAQs/UsefulFunctions.ipynb)
+
+## FAQ videos
+
+The code for each video is in the [FAQ notebook](FAQs/FAQs.ipynb).
+
+| Topic | Video |
+|---|---|
+| Creating categorical variables | [▶ Watch](https://youtu.be/xRt1MgWMGXU) |
+| Dropping duplicates | [▶ Watch](https://youtu.be/YqGYUH60yc0) |
+| Filtering (or slicing) a dataframe | [▶ Watch](https://youtu.be/mMiPal1JmFE) |
+| Handling missing values | [▶ Watch](https://youtu.be/_--O014-Fi8) |
+| Merging and appending dataframes | [▶ Watch](https://youtu.be/vNqJ6ify1AU) |
+| Choosing the "right" chart | [▶ Watch](https://youtu.be/84wwsYcwZP4) |
+| Visualising time-series data | [▶ Watch](https://youtu.be/Yrujxc0RgLg) |
+| T-test and ANOVA | [▶ Watch](https://www.youtube.com/watch?v=acT8GHJynns) |
+| Ethical AI and resampling | [▶ Watch](https://www.youtube.com/watch?v=iRJtoy_e2XU) |
+
+GitHub complaining about files larger than 100 MB? [Here is a solution](https://youtu.be/7VFfg1Lgkq4).
+
+## Social media data collection
+
+- [Parser for Instagram Loader files](SocialMediaDataCollection/Parse_Instagramloader.ipynb). The helper script
+  `parse_instagram.py` is included when you run course sync.
+
+Test these tools as soon as possible. They often depend on your own account and your status on the platform.
+
+Other options:
+
+- [Netvizz](https://wiki.digitalmethods.net/Dmi/ToolNetvizz)
+- [Instaloader (Instagram)](https://instaloader.github.io/index.html)
+- [Digital Methods tool database](https://wiki.digitalmethods.net/Dmi/ToolDatabase)

@@ -1,13 +1,23 @@
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.11,<3.13"
 # dependencies = [
 #     "jupyterlab>=4",
 #     "pandas",
+#     "numpy",
+#     "openpyxl",
 #     "matplotlib",
+#     "seaborn",
+#     "scikit-learn",
+#     "statsmodels",
+#     "nltk",
+#     "langdetect",
+#     "lime",
+#     "shap",
+#     "ollama",
 # ]
 # ///
 """
-Course helper for students.
+Digital Analytics course helper for students.
 
     uv run https://mb522t5jp7-ui.github.io/da-uva-course-website/course.py          # sync + open JupyterLab
     uv run https://mb522t5jp7-ui.github.io/da-uva-course-website/course.py sync     # only get latest material
@@ -18,6 +28,7 @@ Sync rules (your work is never overwritten):
   * files you have NOT changed are updated to the latest version
   * files you HAVE changed are kept; the new course version is saved next to
     them as  <name>_NEW.<ext>  so you can compare
+Only files that changed since your last sync are downloaded.
 """
 from __future__ import annotations
 
@@ -29,113 +40,153 @@ import json
 import re
 import subprocess
 import sys
+import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 from pathlib import Path
+from typing import Callable
 
 # ---- Instructor settings ---------------------------------------------------
-REPO = "mb522t5jp7-ui/da-uva-course-website"        # GitHub owner/name
+REPO = "mb522t5jp7-ui/da-uva-course-website"   # GitHub owner/name
 BRANCH = "main"
-CONTENT_DIR_PATTERN = r"^\d+_"              # top-level folders with course weeks, e.g. 1_DA1
-EXCLUDE = [                                 # never sent to students
-    "*_SOLVED.ipynb", "*_Solved.ipynb",
-    "*.qmd", ".DS_Store", "*/.ipynb_checkpoints/*",
+# Top-level folders that are NOT course material (website machinery).
+SKIP_TOP = {"_extensions", "_filters", "_site", ".github", ".quarto", ".claude"}
+EXCLUDE = [                                     # never sent to students
+    "*.qmd", ".DS_Store", "*/.ipynb_checkpoints/*", "*.quarto_ipynb",
 ]
+SOLUTION = re.compile(r"sol(ved|ution)", re.IGNORECASE)
 DEFAULT_DIR = Path.home() / "DA-course"
 # ----------------------------------------------------------------------------
 
 MANIFEST = ".course-sync.json"
+UA = {"User-Agent": "da-course-sync"}
 
 
-def sha(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
-
-
-def excluded(rel: str) -> bool:
-    name = rel.rsplit("/", 1)[-1]
-    return any(fnmatch.fnmatch(name, p) or fnmatch.fnmatch(rel, p) for p in EXCLUDE)
+def blob_sha(data: bytes) -> str:
+    """Git's blob hash, so local files can be compared with GitHub's file list."""
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
 def wanted(rel: str) -> bool:
-    top = rel.split("/", 1)[0]
-    return "/" in rel and re.match(CONTENT_DIR_PATTERN, top) is not None and not excluded(rel)
+    if "/" not in rel:
+        return False                                  # top-level files are site files
+    top, name = rel.split("/", 1)[0], rel.rsplit("/", 1)[-1]
+    if top in SKIP_TOP or top.startswith((".", "_")):
+        return False
+    if name.endswith(".ipynb") and SOLUTION.search(name):
+        return False
+    return not any(fnmatch.fnmatch(name, p) or fnmatch.fnmatch(rel, p) for p in EXCLUDE)
 
 
-def load_course_files(source: str | None) -> dict[str, bytes]:
-    """Return {relative path: bytes} for every course file in the source."""
-    if source and Path(source).is_dir():           # local folder (for testing)
-        root = Path(source)
-        return {
-            p.relative_to(root).as_posix(): p.read_bytes()
-            for p in root.rglob("*")
-            if p.is_file() and wanted(p.relative_to(root).as_posix())
-        }
-
-    if source and Path(source).is_file():          # local zip
-        raw = Path(source).read_bytes()
-    else:                                          # GitHub (default) or URL
-        url = source or f"https://codeload.github.com/{REPO}/zip/refs/heads/{BRANCH}"
-        print(f"Downloading latest course material from {url} …")
-        with urllib.request.urlopen(url, timeout=120) as r:
-            raw = r.read()
-
-    files: dict[str, bytes] = {}
-    with zipfile.ZipFile(io.BytesIO(raw)) as z:
-        for info in z.infolist():
-            if info.is_dir():
-                continue
-            rel = info.filename.split("/", 1)[-1]   # strip "<repo>-<branch>/"
-            if wanted(rel):
-                files[rel] = z.read(info)
-    return files
+def http_get(url: str, timeout: int = 300) -> bytes:
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
 
 
-def sync(dest: Path, source: str | None) -> None:
+Remote = dict[str, tuple[str, Callable[[], bytes]]]   # path -> (blob sha, fetch)
+
+
+def remote_from_github() -> Remote:
+    """File list with hashes from GitHub; contents are fetched only when needed."""
+    api = f"https://api.github.com/repos/{REPO}/git/trees/{BRANCH}?recursive=1"
+    tree = json.loads(http_get(api, 60))
+    raw = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/"
+    out: Remote = {}
+    for item in tree.get("tree", []):
+        if item["type"] == "blob" and wanted(item["path"]):
+            url = raw + urllib.parse.quote(item["path"])
+            out[item["path"]] = (item["sha"], lambda u=url: http_get(u))
+    return out
+
+
+def remote_from_zip(raw: bytes) -> Remote:
+    out: Remote = {}
+    z = zipfile.ZipFile(io.BytesIO(raw))
+    for info in z.infolist():
+        rel = info.filename.split("/", 1)[-1]          # strip "<repo>-<branch>/"
+        if not info.is_dir() and wanted(rel):
+            data = z.read(info)
+            out[rel] = (blob_sha(data), lambda d=data: d)
+    return out
+
+
+def remote_from_dir(root: Path) -> Remote:
+    out: Remote = {}
+    for p in root.rglob("*"):
+        rel = p.relative_to(root).as_posix()
+        if p.is_file() and wanted(rel):
+            data = p.read_bytes()
+            out[rel] = (blob_sha(data), lambda d=data: d)
+    return out
+
+
+def load_remote(source: str | None) -> Remote:
+    if source and Path(source).is_dir():
+        return remote_from_dir(Path(source))
+    if source and Path(source).is_file():
+        return remote_from_zip(Path(source).read_bytes())
+    if source:
+        return remote_from_zip(http_get(source))
+    try:
+        return remote_from_github()
+    except urllib.error.HTTPError as e:                # e.g. API rate limit: fall back
+        print(f"(GitHub file list unavailable: {e.code}; downloading full archive instead)")
+        url = f"https://codeload.github.com/{REPO}/zip/refs/heads/{BRANCH}"
+        return remote_from_zip(http_get(url))
+
+
+def sync(dest: Path, source: str | None, only: str | None) -> None:
     dest.mkdir(parents=True, exist_ok=True)
     manifest_path = dest / MANIFEST
     manifest: dict[str, str] = (
         json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
     )
-    files = load_course_files(source)
-    if not files:
-        sys.exit("No course files found. Check REPO/BRANCH in course.py.")
+    print("Checking for new course material …")
+    remote = load_remote(source)
+    if only:
+        remote = {k: v for k, v in remote.items() if k.startswith(only.rstrip("/") + "/")}
+    if not remote:
+        sys.exit("No course files found. Check REPO/BRANCH in course.py (or --only).")
 
     added, updated, kept, same = [], [], [], 0
-    for rel, data in sorted(files.items()):
-        target = dest / rel
-        new_hash = sha(data)
-        if not target.exists():
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(data)
-            added.append(rel)
-        else:
-            local_hash = sha(target.read_bytes())
-            if local_hash == new_hash:
-                same += 1
-            elif manifest.get(rel) == local_hash:          # untouched by student
-                target.write_bytes(data)
-                updated.append(rel)
-            else:                                           # student changed it
-                if manifest.get(rel) != new_hash:           # and course changed too
-                    new_copy = target.with_name(f"{target.stem}_NEW{target.suffix}")
-                    new_copy.write_bytes(data)
+    try:
+        for rel, (sha, fetch) in sorted(remote.items()):
+            target = dest / rel
+            delivered = manifest.get(rel)
+            if not target.exists():
+                print(f"  ↓ {rel}")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(fetch())
+                added.append(rel)
+            else:
+                local = blob_sha(target.read_bytes())
+                if local == sha:
+                    same += 1
+                elif local == delivered:                   # untouched by student
+                    print(f"  ↓ {rel}")
+                    target.write_bytes(fetch())
+                    updated.append(rel)
+                elif delivered != sha:                     # student edited + course changed
+                    print(f"  ↓ {rel} (as _NEW)")
+                    target.with_name(f"{target.stem}_NEW{target.suffix}").write_bytes(fetch())
                     kept.append(rel)
-        manifest[rel] = new_hash          # last course version we delivered
-
-    manifest_path.write_text(json.dumps(manifest, indent=1))
+                else:                                      # student edited, nothing new
+                    same += 1
+            manifest[rel] = sha                            # last course version delivered
+    finally:
+        manifest_path.write_text(json.dumps(manifest, indent=1))
 
     print(f"\nCourse folder: {dest}")
-    for label, items in (("Added", added), ("Updated", updated)):
-        for rel in items:
-            print(f"  {label:8} {rel}")
     for rel in kept:
-        print(f"  Kept     {rel}  (you edited it; latest version saved as *_NEW)")
-    print(f"\n{len(added)} added, {len(updated)} updated, {len(kept)} kept, {same} already up to date.")
+        print(f"  Kept your version of {rel} (latest course version saved as *_NEW)")
+    print(f"{len(added)} added, {len(updated)} updated, {len(kept)} kept, {same} already up to date.")
 
 
 def lab(dest: Path) -> None:
     dest.mkdir(parents=True, exist_ok=True)
-    print(f"Opening JupyterLab in {dest} … (press Ctrl+C here to stop it)")
+    print(f"\nOpening JupyterLab in {dest} … (press Ctrl+C here to stop it)")
     subprocess.run([sys.executable, "-m", "jupyterlab", f"--notebook-dir={dest}"])
 
 
@@ -146,11 +197,12 @@ def main() -> None:
                     help="start = sync + lab (default)")
     ap.add_argument("--dir", type=Path, default=DEFAULT_DIR,
                     help=f"course folder (default: {DEFAULT_DIR})")
-    ap.add_argument("--source", help=argparse.SUPPRESS)  # local folder/zip for testing
+    ap.add_argument("--only", help="only sync one folder, e.g. --only 3_DA3")
+    ap.add_argument("--source", help=argparse.SUPPRESS)   # local folder/zip for testing
     args = ap.parse_args()
 
     if args.command in ("start", "sync"):
-        sync(args.dir.expanduser(), args.source)
+        sync(args.dir.expanduser(), args.source, args.only)
     if args.command in ("start", "lab"):
         lab(args.dir.expanduser())
 

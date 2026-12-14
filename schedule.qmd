@@ -3,7 +3,15 @@ title: "Schedule"
 toc: false
 ---
 
-| Week | Topic | Before class | In class | Due |
-|---|---|---|---|---|
-| 1 | [Getting started & Python basics](1_DA1/index.qmd) | Tutorials [01](1_DA1/01_GettingStarted.ipynb)–[04](1_DA1/04_PythonBasics.ipynb) | Sessions [1](1_DA1/inclass/01_GettingStarted_DataTypes_STUDENT.ipynb)–[4](1_DA1/inclass/04_ControlFlow_STUDENT.ipynb), [genAI practice](1_DA1/05_genAI_practice.ipynb) | [Weekly challenges](1_DA1/WeeklyChallenges.ipynb) |
-| 2 | *To be announced* | | | |
+| Week | Topic | Materials | Due |
+|---|---|---|---|
+| 1 | Getting started & Python basics | [Week 1](1_DA1/index.qmd) | [Weekly challenges](1_DA1/WeeklyChallenges.ipynb) |
+| 2 | Pandas & loading data | [Week 2](2_DA2/index.qmd) | [Weekly challenges](2_DA2/WeeklyChallenges.ipynb) · [Graded Challenge 1](GradedChallenges/graded_challenge_1.ipynb) |
+| 3 | Data cleaning & privacy | [Week 3](3_DA3/index.qmd) | [Weekly challenges](3_DA3/WeeklyChallenges.ipynb) |
+| 4 | Visualisation & LLMs | [Week 4](4_DA4/index.qmd) | [Weekly challenges](4_DA4/WeeklyChallenges.ipynb) · [Graded Challenge 2](GradedChallenges/graded_challenge_2.ipynb) |
+| 5 | Machine learning & explainability | [Week 5](5_DA5/index.qmd) | [Weekly challenges](5_DA5/WeeklyChallenges.ipynb) |
+| 6 | Model evaluation | [Week 6](6_DA6/index.qmd) | [Weekly challenges](6_DA6/WeeklyChallenges.ipynb) · [A/B test report](AB_testReport/CommunicatingResults_ABtest.ipynb) |
+
+::: {.callout-note}
+Check Canvas for the exact deadlines.
+:::

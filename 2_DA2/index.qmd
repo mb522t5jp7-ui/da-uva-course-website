@@ -1,0 +1,56 @@
+---
+title: "Week 2: Pandas & loading data"
+listing:
+  - id: materials
+    contents:
+      - "*.ipynb"
+      - "!inclass/*"
+      - "!*SOLUTION*"
+      - "!*Solution*"
+      - "!*solution*"
+      - "!*SOLVED*"
+      - "!*Solved*"
+      - "!*solved*"
+    type: table
+    sort: "filename"
+    fields: [title, filename]
+    field-display-names: {title: "Notebook", filename: "File"}
+    filter-ui: false
+    sort-ui: false
+  - id: inclass
+    contents:
+      - "inclass/*.ipynb"
+      - "!*SOLUTION*"
+      - "!*Solution*"
+      - "!*solution*"
+      - "!*SOLVED*"
+      - "!*Solved*"
+      - "!*solved*"
+    type: table
+    sort: "filename"
+    fields: [title, filename]
+    field-display-names: {title: "Notebook", filename: "File"}
+    filter-ui: false
+    sort-ui: false
+---
+
+Python modules, an introduction to **pandas**, loading different types of datasets (CSV, Excel, JSON, pickle…), and how to troubleshoot errors.
+
+This week has the code for the Data Analysis tutorials, so you can follow along with the videos.
+The challenges at the end of the week test your knowledge. Bring your questions to the DA class.
+
+::: {.callout-note}
+## Get this week's notebooks and data on your computer
+Run the sync command from the [Setup](../setup.qmd#sync) page. It downloads all notebooks **and the data files**
+they use. You can also download single notebooks with the button at the top of each page.
+:::
+
+## Tutorials & challenges
+
+::: {#materials}
+:::
+
+## In class
+
+::: {#inclass}
+:::
