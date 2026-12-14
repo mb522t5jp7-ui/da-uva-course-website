@@ -1,0 +1,82 @@
+---
+title: "Try it in your browser: Challenge 2"
+subtitle: "Categorise website visitors by referral. Nothing to install."
+format: live-html
+engine: markdown
+---
+
+::: {.callout-note}
+This is an in-browser practice version of **Challenge 2** from the
+[weekly challenges](WeeklyChallenges.ipynb). Python runs in your browser, so the
+first run can take a few seconds. Hand in the notebook version, not this page.
+:::
+
+Below is a list of referrals to a news organisation's website, as you might
+export it from Google Analytics. Complete `check_visitors()` so that it returns
+a **category** for each visitor, for example *social*, *search*, *email* or *campaign*.
+
+```{pyodide}
+#| setup: true
+#| exercise: ex_visitors
+visitors = ['campaign utx=9902', 'instagram app', 'facebook app',
+            'campaign utx=1389', 'facebook app', 'google search',
+            'newsletter', 'facebook app', 'newsletter', 'campaign utx=9902',
+            'instagram app', 'campaign utx=1389', 'newsletter',
+            'facebook.com', 'facebook app', 'newsletter', 'google search']
+```
+
+```{pyodide}
+#| exercise: ex_visitors
+def check_visitors(x):
+    # Include your code here. Make sure to return a category.
+    ______
+
+for visitor in visitors:
+    print(visitor, '->', check_visitors(visitor))
+```
+
+::: {.hint exercise="ex_visitors"}
+Use `if` / `elif` / `else` with the `in` operator, for example
+`if 'facebook' in x or 'instagram' in x:`.
+:::
+
+::: {.solution exercise="ex_visitors"}
+One possible solution:
+
+```python
+def check_visitors(x):
+    if 'facebook' in x or 'instagram' in x:
+        return 'social'
+    elif 'google' in x:
+        return 'search'
+    elif 'newsletter' in x:
+        return 'email'
+    elif 'campaign' in x:
+        return 'campaign'
+    else:
+        return 'other'
+
+for visitor in visitors:
+    print(visitor, '->', check_visitors(visitor))
+```
+:::
+
+## Bonus: count the categories
+
+This is a free code cell. Paste your function from above, then count how many
+visitors fall into each category using a dictionary.
+
+```{pyodide}
+visitors = ['campaign utx=9902', 'instagram app', 'facebook app',
+            'campaign utx=1389', 'facebook app', 'google search',
+            'newsletter', 'facebook app', 'newsletter', 'campaign utx=9902',
+            'instagram app', 'campaign utx=1389', 'newsletter',
+            'facebook.com', 'facebook app', 'newsletter', 'google search']
+
+# paste check_visitors() here
+
+counts = {}
+# your loop here
+
+counts
+```

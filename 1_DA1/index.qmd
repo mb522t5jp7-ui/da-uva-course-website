@@ -1,0 +1,53 @@
+---
+title: "Week 1: Getting started & Python basics"
+---
+
+This week has the code for the tutorials, so you can follow along with the videos.
+Each tutorial ends with challenges. Test your knowledge on them and bring your questions to class.
+
+::: {.callout-note}
+## Get this week's notebooks on your computer
+Run the sync command from the [Setup](../setup.qmd#sync) page. You can also download single
+notebooks with the button at the top of each page.
+:::
+
+## Learning goals
+
+**Knowledge**
+
+- What a programming language is, and how Python differs from SPSS
+- What a code repository is
+- Data types and data structures
+- Conditions, functions and loops
+- What predictive analytics is
+
+**Skills**
+
+- Using Jupyter Notebook and JupyterLab
+- Writing in Markdown
+- Turning unstructured data into structured data
+
+## 1. Tutorials (before class)
+
+| # | Notebook | What you'll learn |
+|---|---|---|
+| 01 | [Getting started](01_GettingStarted.ipynb) | Python, Jupyter, Markdown |
+| 02 | [Python basics 1](02_PythonBasics.ipynb) | Data types, variables, operations |
+| 03 | [Python basics 2](03_PythonBasics.ipynb) | Lists, dictionaries, conditions, loops |
+| 04 | [Bonus: functions](04_PythonBasics.ipynb) | Writing your own functions |
+
+## 2. In class
+
+| Session | Notebook |
+|---|---|
+| 1 | [Getting started & data types](inclass/01_GettingStarted_DataTypes_STUDENT.ipynb) |
+| 2 | [Variables & operations](inclass/02_Variables_Operations_STUDENT.ipynb) |
+| 3 | [Lists & dictionaries](inclass/03_DataStructures_STUDENT.ipynb) |
+| 4 | [Conditions & loops](inclass/04_ControlFlow_STUDENT.ipynb) |
+| + | [Using genAI for coding](05_genAI_practice.ipynb) |
+
+## 3. Weekly challenges
+
+- [Warm-up challenges for week 1](WeeklyChallenges.ipynb): complete them in the notebook
+  on your own computer and hand in the `.ipynb` file.
+- [Practise Challenge 2 in your browser](challenge2-live.qmd): no install needed, with hints and a solution.

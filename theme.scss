@@ -1,0 +1,25 @@
+/*-- scss:defaults --*/
+$primary: #1f6f8b;
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+/*-- scss:rules --*/
+.nb-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  margin: 0 0 1.5rem;
+  padding: .75rem 1rem;
+  border: 1px solid rgba(127, 127, 127, .25);
+  border-radius: .5rem;
+}
+.nb-hint { font-size: .85rem; opacity: .75; }
+
+.week-card {
+  border: 1px solid rgba(127, 127, 127, .25);
+  border-radius: .5rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.cmd-box pre { font-size: 1rem; }

@@ -1,0 +1,13 @@
+_site/
+.quarto/
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+**/*.quarto_ipynb
+
+/.quarto/
+
+# keep out of the public repo
+.claude/
+**/*_SOLVED.ipynb
+**/*_Solved.ipynb

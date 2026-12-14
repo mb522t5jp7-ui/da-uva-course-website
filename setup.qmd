@@ -1,0 +1,68 @@
+---
+title: "Setup & sync"
+subtitle: "One install, then one command every week"
+---
+
+You only need **one tool**, called [uv](https://docs.astral.sh/uv/). It installs the right Python version
+and all course packages for you. You don't need Anaconda or Git, and you don't need to set anything up yourself.
+
+## 1. Install uv (once, about 1 minute) {#install}
+
+::: {.panel-tabset}
+## macOS / Linux
+Open the **Terminal** app and paste:
+
+```{.bash .cmd-box}
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+## Windows
+Open **PowerShell** (Start menu → type *PowerShell*) and paste:
+
+```{.powershell .cmd-box}
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+:::
+
+Then **close and reopen** the Terminal or PowerShell window.
+
+## 2. Get the course and start working (every week) {#sync}
+
+```{.bash .cmd-box}
+uv run https://mb522t5jp7-ui.github.io/da-uva-course-website/course.py
+```
+
+This one command:
+
+1. downloads the **latest notebooks and data** into a folder called `DA-course` in your home folder,
+2. opens **JupyterLab** in your browser with everything ready to run.
+
+The first run takes a minute or two while it installs Python and JupyterLab. After that it starts in seconds.
+To stop JupyterLab, go back to the terminal window and press **Ctrl + C**.
+
+::: {.callout-important}
+## Your work is safe
+Sync **never overwrites a notebook you have changed**. If we update a notebook
+you have edited, you keep your version, and the new one appears next to it as
+`…_NEW.ipynb`.
+:::
+
+### Other commands
+
+| Command | What it does |
+|---|---|
+| `uv run …/course.py sync` | Only download the latest material |
+| `uv run …/course.py lab` | Only open JupyterLab |
+| `uv run …/course.py --dir D:\Studies\DA` | Use a different folder |
+
+## Can't install anything?
+
+Every notebook page has an **Open in Colab** button. It runs the notebook in Google's cloud,
+and you only need a Google account. Remember to **save a copy to your Drive**
+(*File → Save a copy in Drive*) or your work will be lost.
+
+## Problems?
+
+- **`uv: command not found`**: close and reopen the terminal after installing.
+- **The browser doesn't open**: copy the `http://localhost:8888/lab?token=…` link from the terminal into your browser.
+- Still stuck? Open an issue with the *Report an issue* link at the bottom of any page, or ask in class.

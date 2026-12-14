@@ -1,0 +1,91 @@
+project:
+  type: website
+  output-dir: _site
+  # Render every page EXCEPT solution notebooks. Release a solution later by
+  # removing its pattern below (or adding the exact file to this list).
+  render:
+    - "*.qmd"
+    - "1_DA1/*.qmd"
+    - "1_DA1/*.ipynb"
+    - "1_DA1/inclass/*.ipynb"
+    - "!**/*_SOLVED.ipynb"
+    - "!**/*_Solved.ipynb"
+  # Files copied to the site as-is (downloads + the student sync script).
+  resources:
+    - course.py
+    - "1_DA1/*.ipynb"
+    - "1_DA1/inclass/*_STUDENT.ipynb"
+    - "1_DA1/*.jpg"
+    - "!**/*_Solved.ipynb"
+
+# ---- Course settings: change these once your GitHub repo exists ----------
+course:
+  repo: mb522t5jp7-ui/da-uva-course-website   # GitHub "owner/name" of this repository
+  branch: main
+  site-url: https://mb522t5jp7-ui.github.io/da-uva-course-website
+
+website:
+  title: "Digital Analytics with Python"
+  site-url: https://mb522t5jp7-ui.github.io/da-uva-course-website
+  repo-url: https://github.com/mb522t5jp7-ui/da-uva-course-website
+  repo-actions: [issue]
+  search: true
+  page-navigation: true
+  back-to-top-navigation: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: schedule.qmd
+        text: Schedule
+      - href: setup.qmd
+        text: Setup & sync
+      - href: 1_DA1/index.qmd
+        text: Week 1
+    right:
+      - icon: github
+        href: https://github.com/mb522t5jp7-ui/da-uva-course-website
+        aria-label: GitHub
+  sidebar:
+    - title: "Week 1"
+      style: docked
+      contents:
+        - 1_DA1/index.qmd
+        - section: "Tutorials"
+          contents:
+            - 1_DA1/01_GettingStarted.ipynb
+            - 1_DA1/02_PythonBasics.ipynb
+            - 1_DA1/03_PythonBasics.ipynb
+            - 1_DA1/04_PythonBasics.ipynb
+        - section: "In-class sessions"
+          contents:
+            - 1_DA1/inclass/01_GettingStarted_DataTypes_STUDENT.ipynb
+            - 1_DA1/inclass/02_Variables_Operations_STUDENT.ipynb
+            - 1_DA1/inclass/03_DataStructures_STUDENT.ipynb
+            - 1_DA1/inclass/04_ControlFlow_STUDENT.ipynb
+            - 1_DA1/05_genAI_practice.ipynb
+        - section: "Challenges"
+          contents:
+            - 1_DA1/WeeklyChallenges.ipynb
+            - text: "Try Challenge 2 in your browser"
+              href: 1_DA1/challenge2-live.qmd
+  page-footer:
+    left: "Digital Analytics · Python course"
+    right: "Built with [Quarto](https://quarto.org)"
+
+filters:
+  - _filters/notebook-buttons.lua
+
+format:
+  html:
+    theme:
+      light: [cosmo, theme.scss]
+      dark: [darkly, theme.scss]
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+    highlight-style: github
+
+# Notebooks are rendered with their saved outputs; they are never re-run.
+execute:
+  enabled: false

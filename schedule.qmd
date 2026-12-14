@@ -1,0 +1,9 @@
+---
+title: "Schedule"
+toc: false
+---
+
+| Week | Topic | Before class | In class | Due |
+|---|---|---|---|---|
+| 1 | [Getting started & Python basics](1_DA1/index.qmd) | Tutorials [01](1_DA1/01_GettingStarted.ipynb)–[04](1_DA1/04_PythonBasics.ipynb) | Sessions [1](1_DA1/inclass/01_GettingStarted_DataTypes_STUDENT.ipynb)–[4](1_DA1/inclass/04_ControlFlow_STUDENT.ipynb), [genAI practice](1_DA1/05_genAI_practice.ipynb) | [Weekly challenges](1_DA1/WeeklyChallenges.ipynb) |
+| 2 | *To be announced* | | | |

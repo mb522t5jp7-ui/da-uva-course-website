@@ -1,0 +1,41 @@
+---
+title: "Digital Analytics with Python"
+subtitle: "Course website: tutorials, in-class notebooks and weekly challenges"
+toc: false
+---
+
+Welcome! This site has everything you need for the course. Read the
+material here, then **work on the notebooks on your own computer**.
+
+::: {.callout-tip}
+## First time here?
+Follow the [Setup & sync](setup.qmd) page. It takes about 2 minutes, and after that a single
+command gets you the latest course material every week.
+:::
+
+## This course
+
+In this course you learn to use Python to collect, clean, analyse and
+visualise digital data, such as web analytics exports, app-store data and social media data.
+No previous programming experience is needed.
+
+## Weeks
+
+::: {.week-card}
+### [Week 1: Getting started & Python basics](1_DA1/index.qmd)
+Jupyter notebooks, Markdown, data types, variables, lists and dictionaries,
+conditions, loops and functions. Using genAI as a coding tutor.
+:::
+
+::: {.week-card style="opacity:.55"}
+### Week 2: *coming soon*
+:::
+
+## How to use this site
+
+| You want to… | Do this |
+|---|---|
+| Read a tutorial | Pick it from the **Week** menu. Code and outputs are shown on the page. |
+| Run the code yourself | Run `course sync` ([Setup](setup.qmd)) and open the notebook in JupyterLab. |
+| Grab a single notebook | Use the **Download notebook** button at the top of every notebook page. |
+| Work without installing anything | Use **Open in Colab** on any notebook page. |
