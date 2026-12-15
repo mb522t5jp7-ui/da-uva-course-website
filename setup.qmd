@@ -26,6 +26,14 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 
 Then **close and reopen** the Terminal or PowerShell window.
 
+::: {.callout-tip collapse="true"}
+## Saw "Permission denied" messages?
+Don't type `sudo` in front of the command; it isn't needed. If the installer said
+**"everything's installed!"** but also showed *Permission denied* messages about `.bash_profile` or
+`fish`, uv is installed and works. The messages only mean that some old settings files on your
+computer couldn't be updated. Check by running `uv --version` in a new terminal window.
+:::
+
 ## 2. Get the course and start working (every week) {#sync}
 
 ```{.bash .cmd-box}

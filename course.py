@@ -14,6 +14,8 @@
 #     "lime",
 #     "shap",
 #     "ollama",
+#     "truststore",
+#     "certifi",
 # ]
 # ///
 """
@@ -46,6 +48,18 @@ import urllib.request
 import zipfile
 from pathlib import Path
 from typing import Callable
+
+# Use the computer's own certificate store for HTTPS. Without this, Python
+# from python.org on a Mac fails with CERTIFICATE_VERIFY_FAILED.
+try:
+    import truststore
+    truststore.inject_into_ssl()
+except Exception:
+    try:
+        import os, certifi
+        os.environ.setdefault("SSL_CERT_FILE", certifi.where())
+    except Exception:
+        pass
 
 # ---- Instructor settings ---------------------------------------------------
 REPO = "mb522t5jp7-ui/da-uva-course-website"   # GitHub owner/name
