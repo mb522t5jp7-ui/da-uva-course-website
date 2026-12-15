@@ -51,6 +51,16 @@ local function convert_cell(div)
   local blocks = pandoc.List()
   for _, b in ipairs(div.content) do
     if b.t == "CodeBlock" and b.classes:includes("python") then
+      local missing = b.text:match("import%s+(pandas_profiling)") or
+                      b.text:match("from%s+(pandas_profiling)") or
+                      b.text:match("import%s+(shap)") or b.text:match("import%s+(lime)") or
+                      b.text:match("import%s+(ollama)") or b.text:match("import%s+(nltk)")
+      if missing then
+        blocks:insert(pandoc.RawBlock("html",
+          '<p class="nb-hint"><i class="bi bi-info-circle"></i> This cell uses <code>' ..
+          missing .. '</code>, which is not available in the browser. ' ..
+          'Run it in Jupyter or Colab instead.</p>'))
+      end
       if b.text:match("input%(") then
         blocks:insert(pandoc.RawBlock("html",
           '<p class="nb-hint"><i class="bi bi-info-circle"></i> This cell asks ' ..

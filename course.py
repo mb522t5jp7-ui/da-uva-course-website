@@ -3,6 +3,7 @@
 # dependencies = [
 #     "jupyterlab>=4",
 #     "pandas",
+#     "pytz",            # older course pickles need it; pandas 3 no longer installs it
 #     "numpy",
 #     "openpyxl",
 #     "matplotlib",

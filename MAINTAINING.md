@@ -31,7 +31,15 @@ The filter also:
   into the browser, if they sit next to the notebook and are under 5 MB.
   Also add such files under `resources:` in `_quarto.yml`, or the site
   won't publish them;
-- removes Jupyter-only lines such as `%matplotlib inline` and `!pip ...`.
+- removes Jupyter-only lines such as `%matplotlib inline` and `!pip ...`;
+- shows a note above cells that use a package the browser lacks
+  (pandas_profiling, shap, lime, ollama, nltk).
+
+Charts appear automatically at the end of a cell, as in Jupyter. This needs
+a small patch in `_extensions/r-wasm/live/resources/live-runtime.js` (marked
+`[course site patch]`, inside a base64-encoded block). If you update
+quarto-live (`quarto update`), charts will only appear with `plt.show()`
+until the patch is re-applied.
 
 Do not list notebooks that use shap, lime, ollama, nltk or pandas_profiling,
 large data files, or files that are not in the repository. `input()` does

@@ -18,6 +18,7 @@ project:
     # small data files read by runnable (in-browser) notebooks
     - "2_DA2/websites.*"
     - "3_DA3/inclass/guestlist_*"
+    - "4_DA4/videos_sentiment.pkl"
     - "!**/*SOLUTION*.ipynb"
     - "!**/*Solution*.ipynb"
     - "!**/*solution*.ipynb"
@@ -50,6 +51,7 @@ course:
     - 2_DA2/08_LoadingDifferentDatasets.ipynb
     - 3_DA3/inclass/NOTEBOOK1_merging_guest_lists_STUDENT.ipynb
     - 3_DA3/inclass/NOTEBOOK2_merge_issues_STUDENT.ipynb
+    - 4_DA4/12_DataPreparationVisualisation.ipynb
     - 4_DA4/DA4_visualizations_in-classs.ipynb
     - 5_DA5/In_class.ipynb
     - 3_DA3/WeeklyChallenges.ipynb
