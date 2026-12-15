@@ -15,6 +15,9 @@ project:
     - course.py
     - "**/*.ipynb"
     - "1_DA1/*.jpg"
+    # small data files read by runnable (in-browser) notebooks
+    - "2_DA2/websites.*"
+    - "3_DA3/inclass/guestlist_*"
     - "!**/*SOLUTION*.ipynb"
     - "!**/*Solution*.ipynb"
     - "!**/*solution*.ipynb"
@@ -28,7 +31,8 @@ course:
   branch: main
   site-url: https://mb522t5jp7-ui.github.io/da-uva-course-website
   # Notebooks whose code cells can be run in the browser (Run Code buttons).
-  # Only list plain-Python notebooks: no data files, no shap/lime/ollama/nltk.
+  # Data files next to a notebook are loaded automatically (max 5 MB each).
+  # Do not list notebooks that need shap/lime/ollama/nltk/pandas_profiling.
   live-notebooks:
     - 1_DA1/01_GettingStarted.ipynb
     - 1_DA1/02_PythonBasics.ipynb
@@ -42,6 +46,12 @@ course:
     - 1_DA1/inclass/04_ControlFlow_STUDENT.ipynb
     - 2_DA2/06_WeekIntro_PythonModules.ipynb
     - 2_DA2/inclass/01_debugplay_STUDENT.ipynb
+    - 2_DA2/07_PandasIntroduction.ipynb
+    - 2_DA2/08_LoadingDifferentDatasets.ipynb
+    - 3_DA3/inclass/NOTEBOOK1_merging_guest_lists_STUDENT.ipynb
+    - 3_DA3/inclass/NOTEBOOK2_merge_issues_STUDENT.ipynb
+    - 4_DA4/DA4_visualizations_in-classs.ipynb
+    - 5_DA5/In_class.ipynb
     - 3_DA3/WeeklyChallenges.ipynb
     - 4_DA4/WeeklyChallenges.ipynb
     - 5_DA5/10_MachineLearning_Introduction.ipynb
@@ -143,8 +153,8 @@ website:
 
 filters:
   - _filters/notebook-buttons.lua
-  - _filters/notebook-live.lua
-  - live
+  - path: _filters/notebook-live.lua   # must run before quarto-live
+    at: pre-ast
 
 format:
   live-html:

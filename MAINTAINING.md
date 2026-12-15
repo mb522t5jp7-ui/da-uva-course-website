@@ -24,10 +24,19 @@ Notebooks listed under `course: live-notebooks:` in `_quarto.yml` get a
 via quarto-live/Pyodide; the filter is `_filters/notebook-live.lua`). Their
 saved outputs are hidden, so students see their own results.
 
-Only add plain-Python notebooks: notebooks that read local data files or use
-shap, lime, ollama or nltk will fail in the browser. `input()` does not work
-there either (the page shows a note above such cells). All other notebooks
-stay read-only, with Download and Open in Colab buttons.
+The filter also:
+- installs seaborn, scikit-learn, statsmodels or scipy when the notebook
+  imports them (pandas, numpy and matplotlib load by themselves);
+- copies data files named in the code (e.g. `pd.read_csv('websites.csv')`)
+  into the browser, if they sit next to the notebook and are under 5 MB.
+  Also add such files under `resources:` in `_quarto.yml`, or the site
+  won't publish them;
+- removes Jupyter-only lines such as `%matplotlib inline` and `!pip ...`.
+
+Do not list notebooks that use shap, lime, ollama, nltk or pandas_profiling,
+large data files, or files that are not in the repository. `input()` does
+not work in the browser (the page shows a note above such cells). All other
+notebooks stay read-only, with Download and Open in Colab buttons.
 
 ## Solutions
 
