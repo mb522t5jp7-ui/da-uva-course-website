@@ -27,6 +27,30 @@ course:
   repo: mb522t5jp7-ui/da-uva-course-website   # GitHub "owner/name" of this repository
   branch: main
   site-url: https://mb522t5jp7-ui.github.io/da-uva-course-website
+  # Notebooks whose code cells can be run in the browser (Run Code buttons).
+  # Only list plain-Python notebooks: no data files, no shap/lime/ollama/nltk.
+  live-notebooks:
+    - 1_DA1/01_GettingStarted.ipynb
+    - 1_DA1/02_PythonBasics.ipynb
+    - 1_DA1/03_PythonBasics.ipynb
+    - 1_DA1/04_PythonBasics.ipynb
+    - 1_DA1/05_genAI_practice.ipynb
+    - 1_DA1/WeeklyChallenges.ipynb
+    - 1_DA1/inclass/01_GettingStarted_DataTypes_STUDENT.ipynb
+    - 1_DA1/inclass/02_Variables_Operations_STUDENT.ipynb
+    - 1_DA1/inclass/03_DataStructures_STUDENT.ipynb
+    - 1_DA1/inclass/04_ControlFlow_STUDENT.ipynb
+    - 2_DA2/06_WeekIntro_PythonModules.ipynb
+    - 2_DA2/inclass/01_debugplay_STUDENT.ipynb
+    - 3_DA3/WeeklyChallenges.ipynb
+    - 4_DA4/WeeklyChallenges.ipynb
+    - 5_DA5/10_MachineLearning_Introduction.ipynb
+    - 5_DA5/WeeklyChallenges.ipynb
+    - 6_DA6/WeeklyChallenges.ipynb
+    - AB_testReport/CommunicatingResults_ABtest.ipynb
+    - GradedChallenges/graded_challenge_1.ipynb
+    - GradedChallenges/graded_challenge_2.ipynb
+    - ResitChallenges/DA_Resit.ipynb
 
 website:
   title: "Digital Analytics with Python"
@@ -119,9 +143,11 @@ website:
 
 filters:
   - _filters/notebook-buttons.lua
+  - _filters/notebook-live.lua
+  - live
 
 format:
-  html:
+  live-html:
     theme:
       light: [cosmo, theme.scss]
       dark: [darkly, theme.scss]

@@ -17,6 +17,18 @@ quarto render       # build into _site/
 - Notebooks are shown **with their saved outputs**, so run them before you commit.
 - Page titles come from the first `# Heading` in each notebook. Give every notebook one.
 
+## Runnable cells in the browser
+
+Notebooks listed under `course: live-notebooks:` in `_quarto.yml` get a
+**Run Code** button on every code cell (Python runs in the student's browser
+via quarto-live/Pyodide; the filter is `_filters/notebook-live.lua`). Their
+saved outputs are hidden, so students see their own results.
+
+Only add plain-Python notebooks: notebooks that read local data files or use
+shap, lime, ollama or nltk will fail in the browser. `input()` does not work
+there either (the page shows a note above such cells). All other notebooks
+stay read-only, with Download and Open in Colab buttons.
+
 ## Solutions
 
 Any notebook with **"solved" or "solution"** in its name (any capitalisation) is **kept out of git, the website and student sync**
